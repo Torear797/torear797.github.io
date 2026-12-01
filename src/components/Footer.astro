@@ -1,0 +1,17 @@
+---
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© {year}. {t('footer.rights')}</p>
+    <ul class="footer-links">
+      <li><a href={getLocalizedPath('/support/', lang)}>{t('footer.support')}</a></li>
+      <li><a href="mailto:m.apps.support@icloud.com">m.apps.support@icloud.com</a></li>
+    </ul>
+  </div>
+</footer>

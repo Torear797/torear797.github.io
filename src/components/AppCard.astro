@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { App } from '../data/apps';
+import { platformNames, localize } from '../data/apps';
+import type { Lang } from '../i18n/ui';
+import { getLocalizedPath } from '../i18n/utils';
+import PlatformIcon from './PlatformIcon.astro';
+
+interface Props { app: App; lang: Lang; }
+const { app, lang } = Astro.props;
+const name = localize(app.name, lang);
+const tagline = localize(app.tagline, lang);
+const href = getLocalizedPath(`/apps/${app.slug}/`, lang);
+---
+
+<a href={href} class="app-card" aria-label={name}>
+  <Image
+    src={app.icon}
+    alt=""
+    class="app-card-icon"
+    width={88}
+    height={88}
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="app-card-body">
+    <h2 class="app-card-title">{name}</h2>
+    <p class="app-card-tagline">{tagline}</p>
+    <div class="app-card-platforms">
+      {app.platforms.map((p) => (
+        <span class="app-card-platform" role="img" aria-label={platformNames[p]}>
+          <PlatformIcon platform={p} class="app-card-platform-icon" />
+        </span>
+      ))}
+    </div>
+  </div>
+</a>

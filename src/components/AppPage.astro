@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DownloadButton from './DownloadButton.astro';
+import { localize, platformNames, getScreenshots, type App } from '../data/apps';
+import type { Lang } from '../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../i18n/utils';
+
+interface Props { app: App; lang: Lang; }
+const { app, lang } = Astro.props;
+
+const descriptionParagraphs = app.description[lang] ?? app.description.en;
+const metaDescription = Array.isArray(descriptionParagraphs)
+  ? descriptionParagraphs.join(' ')
+  : descriptionParagraphs;
+
+const t = useTranslations(lang);
+const name = localize(app.name, lang);
+const tagline = localize(app.tagline, lang);
+const description = localize(app.description, lang);
+const features = app.features[lang] ?? app.features.en;
+const screenshots = getScreenshots(app.slug);
+const platformsLine = app.platforms.map((p) => platformNames[p]).join(' · ');
+---
+
+<BaseLayout title={`${name} — torear`} description={metaDescription}>
+  <article class="app-page">
+
+    <section class="app-hero">
+      <div class="container">
+        <a href={getLocalizedPath('/', lang)} class="app-back">← {t('app.back')}</a>
+        <div class="app-hero-inner">
+          <Image
+            src={app.icon}
+            alt=""
+            class="app-hero-icon"
+            width={128}
+            height={128}
+            priority
+          />
+          <h1 class="app-hero-title">{name}</h1>
+          <p class="app-hero-tagline">{tagline}</p>
+          <p class="app-hero-platforms">{platformsLine}</p>
+
+          <div class="download-group">
+            {app.platforms.includes('ios') && (
+              <DownloadButton
+                platform="ios"
+                href={app.appStoreUrl}
+                label={t('download.ios')}
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {screenshots.length > 0 && (
+      <section class="app-screenshots">
+        <div class="container">
+          <div class="app-screenshots-track">
+            {screenshots.map((shot, i) => (
+              <Image
+                src={shot}
+                alt={`${name} — screenshot ${i + 1}`}
+                class="app-screenshot"
+                width={300}
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="app-section">
+      <div class="container app-section-inner">
+        <h2 class="app-section-heading">{t('app.about')}</h2>
+        <div class="app-description">
+  {descriptionParagraphs.map((p) => <p>{p}</p>)}
+</div>
+      </div>
+    </section>
+
+    {features.length > 0 && (
+      <section class="app-section">
+        <div class="container app-section-inner">
+          <h2 class="app-section-heading">{t('app.features')}</h2>
+          <ul class="app-features-list">
+            {features.map((f) => (
+              <li class="app-feature">
+                <svg class="app-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="app-section app-section--meta">
+      <div class="container app-meta-inner">
+        <a href={getLocalizedPath(`/apps/${app.slug}/privacy/`, lang)} class="app-meta-link">
+          {t('app.privacy')}
+        </a>
+        <a href={getLocalizedPath('/support/', lang)} class="app-meta-link">
+          {t('app.support')}
+        </a>
+      </div>
+    </section>
+
+  </article>
+</BaseLayout>
+
+<style>
+  /* HERO — центрированный, с лёгким градиентом, в духе продуктовых страниц Apple */
+  .app-hero {
+    background: linear-gradient(180deg, var(--color-bg-elevated) 0%, var(--color-bg) 100%);
+    padding: var(--space-5) 0 clamp(3rem, 8vw, 6rem);
+  }
+  .app-back {
+    display: inline-block;
+    margin-bottom: var(--space-7);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    transition: color var(--transition-fast);
+  }
+  .app-back:hover { color: var(--color-text); }
+
+  .app-hero-inner {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .app-hero-icon {
+    width: 128px;
+    height: 128px;
+    border-radius: 28px;
+    margin-bottom: var(--space-5);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+  .app-hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+  }
+  .app-hero-tagline {
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+    max-width: 36ch;
+    margin-bottom: var(--space-3);
+  }
+  .app-hero-platforms {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-6);
+  }
+  .download-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: center;
+  }
+
+  /* SCREENSHOTS — горизонтальный скролл со snap */
+  .app-screenshots {
+    padding: var(--space-8) 0;
+    overflow: hidden;
+  }
+  .app-screenshots-track {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--space-4);
+    scrollbar-width: thin;
+  }
+  .app-screenshot {
+    flex: 0 0 auto;
+    width: 300px;
+    height: auto;
+    border-radius: var(--radius-card);
+    scroll-snap-align: start;
+    background: var(--color-bg-elevated);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  /* SECTIONS */
+  .app-section { padding: var(--space-8) 0; }
+  .app-section-inner { max-width: 720px; }
+  .app-section-heading {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+  }
+  .app-description {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    max-width: 60ch;
+  }
+
+  /* FEATURES */
+  .app-features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 60ch;
+  }
+  .app-feature {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+  .app-feature-icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    color: var(--color-accent);
+  }
+
+  /* META */
+  .app-section--meta {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-9);
+    border-top: 1px solid var(--color-border);
+  }
+  .app-meta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    justify-content: center;
+  }
+  .app-meta-link {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    transition: color var(--transition-fast);
+  }
+  .app-meta-link:hover { color: var(--color-accent); }
+
+  @media (max-width: 640px) {
+    .app-hero-icon { width: 96px; height: 96px; border-radius: 22px; }
+    .app-screenshot { width: 240px; }
+    .app-feature { font-size: 1rem; }
+  }
+
+  .app-description p { margin-bottom: var(--space-4); }
+.app-description p:last-child { margin-bottom: 0; }
+</style>

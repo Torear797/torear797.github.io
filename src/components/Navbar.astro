@@ -1,0 +1,34 @@
+---
+import { getLangFromUrl, useTranslations, getLocalizedPath, getAlternatePath } from '../i18n/utils';
+import { languages, type Lang } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const altLang: Lang = lang === 'en' ? 'ru' : 'en';
+const switchHref = getAlternatePath(Astro.url.pathname, lang, altLang);
+
+const links = [
+  { href: getLocalizedPath('/', lang), label: t('nav.apps') },
+  { href: getLocalizedPath('/support/', lang), label: t('nav.support') },
+];
+---
+
+<header class="navbar">
+  <nav class="navbar-inner container" aria-label="Primary">
+    <a href={getLocalizedPath('/', lang)} class="navbar-brand">Torear</a>
+    <ul class="navbar-links">
+      {links.map((link) => (
+        <li><a href={link.href} class="navbar-link">{link.label}</a></li>
+      ))}
+    </ul>
+    <a
+      href={switchHref}
+      class="navbar-lang"
+      hreflang={altLang}
+      aria-label={languages[altLang]}
+    >
+      {altLang.toUpperCase()}
+    </a>
+  </nav>
+</header>
