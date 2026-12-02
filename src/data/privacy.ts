@@ -137,7 +137,7 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
       title: 'Политика конфиденциальности «Пасьянс Медичи»',
       subtitle: 'Приложение для работы с намерением. Без учётной записи. Без бэкенда.',
       intro: [
-        '<strong>«Пасьянс Медичи»</strong> («Приложение») — это приложение для работы с цепочками событий, разработанное <strong>Артёмом Клычем</strong> («Разработчик», «мы»). Приложение не требует создания учётной записи, не имеет серверной части и хранит данные исключительно на вашем устройстве.',
+        '<strong>«Пасьянс Медичи»</strong> («Приложение») — это приложение для работы с цепочками событий, разработанное <strong>Artem Klych</strong> («Разработчик», «мы»). Приложение не требует создания учётной записи, не имеет серверной части и хранит данные исключительно на вашем устройстве.',
         'Настоящая Политика конфиденциальности объясняет, какие данные обрабатываются при использовании Приложения, где они хранятся и каким образом вы можете ими управлять.',
       ],
       sections: [
@@ -250,7 +250,7 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
       title: 'Privacy Policy for Transit',
       subtitle: 'A local-first intention app. No account. No backend.',
       intro: [
-        '<strong>Transtit</strong> ("the App") is a diary application with local analytics, developed by Artem Klych (“Developer”, “we”, “us”). The App does not require an account, has no backend server, and stores your diary entries exclusively on your device.',
+        '<strong>Transtit</strong> ("the App") is a diary application with local analytics, developed by <strong>Artem Klych</strong> (“Developer”, “we”, “us”). The App does not require an account, has no backend server, and stores your diary entries exclusively on your device.',
         'This Privacy Policy explains what information is processed when you use the App, where it is stored, and how you can control it.',
       ],
       sections: [
@@ -360,7 +360,7 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
       title: 'Политика конфиденциальности «Транзит»',
       subtitle: 'Приложение, предназначенное для локального использования. Нет учетной записи. Нет серверной части.',
       intro: [
-        '<strong>«Transtit»</strong> («Приложение») — это приложение для ведения дневника с локальной аналитикой, разработанное Artem Klych («Разработчик», «мы»). Приложение не требует создания учётной записи, не имеет серверной части (бэкенда) и хранит записи дневника исключительно на вашем устройстве.',
+        '<strong>«Transtit»</strong> («Приложение») — это приложение для ведения дневника с локальной аналитикой, разработанное <strong>Artem Klych</strong> («Разработчик», «мы»). Приложение не требует создания учётной записи, не имеет серверной части (бэкенда) и хранит записи дневника исключительно на вашем устройстве.',
         'Настоящая Политика конфиденциальности объясняет, какие данные обрабатываются при использовании Приложения, где они хранятся и каким образом вы можете ими управлять.',
       ],
       sections: [
