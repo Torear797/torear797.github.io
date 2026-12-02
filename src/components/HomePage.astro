@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppCard from './AppCard.astro';
+import { apps } from '../data/apps';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('meta.home.title')} description={t('meta.home.description')}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="hero-overline">{t('hero.overline')}</p>
+      <h1 class="hero-title">{t('hero.title')}</h1>
+      <p class="hero-subtitle">{t('hero.subtitle')}</p>
+    </div>
+  </section>
+
+  <section class="apps section reveal" aria-labelledby="apps-heading">
+    <div class="container">
+      <h2 id="apps-heading" class="section-heading">{t('apps.heading')}</h2>
+      <div class="apps-grid">
+        {apps.map((app) => <AppCard app={app} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<!-- <style> — без изменений из index.astro, кроме удаления разметки -->
+
+<style>
+  /* HERO */
+  .hero {
+    padding: clamp(4rem, 12vw, 9rem) 0 clamp(3rem, 8vw, 6rem);
+  }
+  .hero-inner { max-width: 820px; }
+  .hero-overline {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: var(--color-text);
+    margin-bottom: var(--space-5);
+  }
+  .hero-subtitle {
+    font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+    max-width: 36ch;
+  }
+
+  /* APPS */
+  .section-heading {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-5);
+  }
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--space-4);
+  }
+
+  /* Плавное появление секций — современный CSS без JS.
+     Если браузер не поддерживает animation-timeline,
+     контент просто показывается сразу (graceful degradation). */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { animation: none; }
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero-inner { padding-left: 0; padding-right: 0; }
+    .apps-grid { grid-template-columns: 1fr; }
+    .app-card { flex-direction: column; }
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import PrivacyPage from '../../../components/PrivacyPage.astro';
+import { apps } from '../../../data/apps';
+import { getPrivacyDoc } from '../../../data/privacy';
+
+export async function getStaticPaths() {
+  return apps
+    .filter((a) => getPrivacyDoc(a.slug, 'en'))
+    .map((app) => ({
+      params: { slug: app.slug },
+      props: { doc: getPrivacyDoc(app.slug, 'en')! },
+    }));
+}
+
+const { doc } = Astro.props;
+---
+<PrivacyPage doc={doc} lang="en" />

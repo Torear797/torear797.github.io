@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { PrivacyDoc } from '../data/privacy';
+import type { Lang } from '../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../i18n/utils';
+import { localize } from '../data/apps';
+import { apps } from '../data/apps';
+
+interface Props { doc: PrivacyDoc; lang: Lang; }
+const { doc, lang } = Astro.props;
+const t = useTranslations(lang);
+
+const app = apps.find((a) => a.slug === doc.appSlug);
+const appName = app ? localize(app.name, lang) : doc.title;
+
+const formattedDate = new Date(doc.lastUpdated).toLocaleDateString(
+  lang === 'ru' ? 'ru-RU' : 'en-US',
+  { year: 'numeric', month: 'long', day: 'numeric' }
+);
+
+const tocLabel = lang === 'ru' ? 'Содержание' : 'Contents';
+const updatedLabel = lang === 'ru' ? 'Последнее обновление' : 'Last updated';
+---
+
+<BaseLayout title={doc.title} description={doc.subtitle}>
+  <article class="privacy">
+    <div class="container privacy-container">
+
+      <header class="privacy-header">
+        <a href={getLocalizedPath(`/apps/${doc.appSlug}/`, lang)} class="privacy-back">
+          ← {appName}
+        </a>
+        <h1 class="privacy-title">{doc.title}</h1>
+        <p class="privacy-subtitle">{doc.subtitle}</p>
+        <p class="privacy-meta">
+          <strong>{updatedLabel}: </strong>
+          <time datetime={doc.lastUpdated}>{formattedDate}</time>
+        </p>
+      </header>
+
+      <nav class="privacy-toc" aria-label={tocLabel}>
+  <h2>{tocLabel}</h2>
+  <ol>
+    {doc.sections.map((s) => (
+      <li><a href={`#${s.id}`}>{s.title}</a></li>
+    ))}
+  </ol>
+</nav>
+
+      <div class="privacy-intro">
+      {doc.intro.map((p) => <p set:html={p} />)}
+      </div>
+
+{doc.sections.map((s) => (
+  <section id={s.id} class="privacy-section">
+    <h2>{s.number}. {s.title}</h2>
+    {s.paragraphs?.map((p) => <p set:html={p} />)}
+    {s.list && <ul>{s.list.map((li) => <li set:html={li} />)}</ul>}
+    {s.callout && <div class="privacy-callout" set:html={s.callout} />}
+  </section>
+))}
+
+      <footer class="privacy-contact">
+        <p>
+          <strong>Email: </strong>
+          <a href={`mailto:${doc.contactEmail}`}>{doc.contactEmail}</a>
+        </p>
+      </footer>
+
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+
+  .privacy { padding: var(--space-7) 0 var(--space-9); }
+  .privacy-container { max-width: 780px; }
+
+  .privacy-header {
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .privacy-back {
+    display: inline-block;
+    margin-bottom: var(--space-5);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+  }
+  .privacy-back:hover { color: var(--color-text); }
+  .privacy-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: var(--space-2);
+  }
+  .privacy-subtitle {
+    font-size: 1.0625em; 
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-3);
+  }
+  .privacy-meta {
+    font-size: 0.9375em;
+    color: var(--color-text-secondary);
+  }
+
+  .privacy-toc {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    margin-bottom: var(--space-7);
+  }
+  .privacy-toc h2 {
+    font-size: 0.875em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-3);
+  }
+  .privacy-toc ol {
+    margin: 0;
+    padding-left: 1.4rem;
+    columns: 1;
+  }
+  @media (min-width: 640px) {
+    .privacy-toc ol { columns: 2; column-gap: var(--space-6); }
+  }
+  .privacy-toc li { margin: 0.4rem 0; break-inside: avoid; }
+  .privacy-toc a { color: var(--color-accent); font-size: 1em; }
+
+  .privacy-section { margin-bottom: var(--space-7); scroll-margin-top: 80px; }
+  .privacy-section h2 {
+    font-size: 1.375em;
+    margin-bottom: var(--space-3);
+  }
+  .privacy-section p { margin-bottom: var(--space-3); color: var(--color-text); }
+  .privacy-section ul {
+    margin: 0 0 var(--space-3);
+    padding-left: 1.4rem;
+    color: var(--color-text);
+  }
+  .privacy-section li { margin: 0.4rem 0; }
+
+  .privacy-section p,
+.privacy-section li {
+  font-size: 1em;           /* наследует 17px */
+  line-height: 1.65;
+}
+
+  .privacy-callout {
+    background: var(--color-bg-elevated);
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-sm);
+    margin: var(--space-4) 0;
+    font-size: 1em;
+  }
+  .privacy-callout :global(p) { margin: 0; color: var(--color-text); }
+
+  .privacy-contact {
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    font-size: 1em;
+  }
+
+.privacy-intro { margin-bottom: var(--space-7); }
+.privacy-intro p {
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+.privacy-intro p:last-child { margin-bottom: 0; }
+
+.privacy a:not(.privacy-back) {
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.privacy a:not(.privacy-back):hover {
+  border-bottom-color: currentColor;
+}
+</style>

@@ -1,0 +1,16 @@
+---
+import AppPage from '../../components/AppPage.astro';
+import { apps } from '../../data/apps';
+
+export async function getStaticPaths() {
+  const paths = apps.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+  console.log('[getStaticPaths en] returning:', paths.map(p => p.params.slug));
+  return paths;
+}
+
+const { app } = Astro.props;
+---
+<AppPage app={app} lang="en" />
