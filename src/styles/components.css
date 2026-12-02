@@ -6,16 +6,28 @@
     border-bottom: 1px solid var(--color-border);
   }
   .navbar-inner {
-    display: flex; align-items: center; gap: var(--space-5);
-    height: 52px;
+      display: flex;
+  align-items: center;
+  gap: var(--space-5);          /* было без gap — добавьте */
+  height: 64px;    
   }
   .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
     font-family: var(--font-display);
-    font-weight: 600; font-size: 1.0625rem;
-    color: var(--color-text); letter-spacing: -0.02em;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
     margin-right: auto;
   }
-  .navbar-links { display: flex; gap: var(--space-5); list-style: none; }
+  .navbar-links { 
+    display: flex; 
+    gap: var(--space-5); 
+    list-style: none;
+    margin-right: var(--space-4);
+   }
   .navbar-link {
     color: var(--color-text); font-size: 0.875rem;
     transition: opacity var(--transition-fast);
@@ -37,6 +49,13 @@
   @media (max-width: 640px) {
     .navbar-inner { gap: var(--space-3); }
     .navbar-links { gap: var(--space-3); }
+  }
+
+  .navbar-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;   /* ~25% от 28px — как у иконок iOS */
+    flex-shrink: 0;
   }
 
 .footer { padding: var(--space-7) 0; border-top: 1px solid var(--color-border); font-size: 0.8125rem; color: var(--color-text-secondary); }

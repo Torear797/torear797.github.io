@@ -26,12 +26,5 @@ const href = getLocalizedPath(`/apps/${app.slug}/`, lang);
   <div class="app-card-body">
     <h2 class="app-card-title">{name}</h2>
     <p class="app-card-tagline">{tagline}</p>
-    <div class="app-card-platforms">
-      {app.platforms.map((p) => (
-        <span class="app-card-platform" role="img" aria-label={platformNames[p]}>
-          <PlatformIcon platform={p} class="app-card-platform-icon" />
-        </span>
-      ))}
-    </div>
   </div>
 </a>

@@ -44,6 +44,7 @@ export const ui = {
 'support.donate.text': 'If you find the apps useful, you can leave a tip',
 'support.donate.button': 'Leave a tip',
 'support.back': 'All apps',
+'footer.donate': 'Support the developer',
   },
   ru: {
     'nav.apps': 'Приложения',
@@ -81,6 +82,7 @@ export const ui = {
 'support.donate.text': 'Если приложения вам полезны, вы можете оставить чаевые',
 'support.donate.button': 'Оставить чаевые',
 'support.back': 'Все приложения',
+'footer.donate': 'Поддержать разработчика',
   },
 } as const;
 

@@ -4,14 +4,38 @@ import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
+const donateUrl = 'https://pay.cloudtips.ru/p/5ece94d8';
 ---
 
 <footer class="footer">
   <div class="container footer-inner">
-    <p>© {year}. {t('footer.rights')}</p>
+    <p>© {year} Torear. {t('footer.rights')}</p>
     <ul class="footer-links">
+      <li><a href={getLocalizedPath('/privacy/', lang)}>{t('footer.privacy')}</a></li>
       <li><a href={getLocalizedPath('/support/', lang)}>{t('footer.support')}</a></li>
       <li><a href="mailto:m.apps.support@icloud.com">m.apps.support@icloud.com</a></li>
+      <li>
+        <a
+          href={donateUrl}
+          class="footer-donate"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('footer.donate')}
+        </a>
+      </li>
     </ul>
   </div>
 </footer>
+
+<style>
+  /* ... существующие стили ... */
+
+  .footer-donate {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+  .footer-donate:hover {
+    color: var(--color-accent-hover);
+  }
+</style>

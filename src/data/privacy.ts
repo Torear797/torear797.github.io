@@ -1,6 +1,7 @@
 import type { Lang } from '../i18n/ui';
 
 export interface PrivacySection {
+  number: number;
   id: string;           // для якоря: #analytics
   title: string;        // заголовок секции
   paragraphs?: string[]; // обычные параграфы (можно с HTML-разметкой)
@@ -31,8 +32,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
       ],
       sections: [
         {
+          number: 1,
           id: 'summary',
-          title: '1. Summary',
+          title: 'Summary',
           list: [
             '<strong>We do not collect the content you create.</strong> We have no access to your chains, notes, or any other information you enter into the App.',
             '<strong>We use a limited analytics SDK (AppMetrica) to understand technical usage.</strong> AppMetrica processes non-personalised technical data that cannot be used to identify you.',
@@ -41,8 +43,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 2,
           id: 'data-you-create',
-          title: '2. Data You Create and Where It Is Stored',
+          title: 'Data You Create and Where It Is Stored',
           paragraphs: ['The App processes data that you voluntarily create:'],
           list: [
             'Chain texts and card layouts;',
@@ -51,8 +54,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 3,
           id: 'analytics',
-          title: '3. Analytics (AppMetrica)',
+          title: 'Analytics (AppMetrica)',
           paragraphs: [
             'We use <strong>AppMetrica</strong>, an analytics service provided by Yandex, to collect aggregated, non-personalised technical information about how the App is used. AppMetrica helps us understand app performance and improve the user experience.',
             '<strong>What AppMetrica may collect (by default):</strong> device information (OS version, device model, screen resolution), app usage data (launches, taps, session duration, in-app events), identifiers (a device-level identifier such as IDFA <strong>only if</strong> you have granted tracking permission via App Tracking Transparency), and diagnostic data (crash logs, performance metrics).',
@@ -63,15 +67,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
             'For more information about how Yandex processes data, please refer to the <a href="https://yandex.ru/legal/confidential/en/" target="_blank" rel="noopener noreferrer">Yandex Privacy Policy</a> and the <a href="https://yandex.com/legal/metrica_agreement/" target="_blank" rel="noopener noreferrer">AppMetrica Data Processing Agreement</a>.',
         },
         {
+          number: 4,
           id: 'permissions',
-          title: '4. Permissions',
+          title: 'Permissions',
           paragraphs: [
             'The App does not request access to sensitive iOS permissions such as notifications, location, contacts, photos, or biometric authentication (Face ID / Touch ID). If future versions require any permission, it will be requested only when necessary for a specific feature, and you will be able to revoke it in iOS Settings.',
           ],
         },
         {
+          number: 5,
           id: 'what-we-do-not-do',
-          title: '5. What We Do Not Do',
+          title: 'What We Do Not Do',
           list: [
             'We do not collect your name, email address, phone number, or any account information.',
             'We do not access the content you create in the App.',
@@ -81,15 +87,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 6,
           id: 'security',
-          title: '6. Security',
+          title: 'Security',
           paragraphs: [
             'Because your content is stored locally, its protection relies on iOS security mechanisms (app sandboxing, file-system encryption when a passcode is enabled). We recommend using a device passcode and keeping iOS up to date.',
           ],
         },
         {
+          number: 7,
           id: 'deletion',
-          title: '7. Data Deletion',
+          title: 'Data Deletion',
           paragraphs: ['You have full control over your data:'],
           list: [
             'To delete all data and settings, simply <strong>delete the App</strong> from your device. This removes the App\'s local data.',
@@ -97,22 +105,25 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 8,
           id: 'children',
-          title: '8. Children',
+          title: 'Children',
           paragraphs: [
             'The App is not directed to children under 13 (or the minimum age required by your jurisdiction). Because the App does not collect personal information and does not require an account, it does not knowingly collect data from children. If you believe a child has used the App, you can delete the App from the device.',
           ],
         },
         {
+          number: 9,
           id: 'changes',
-          title: '9. Changes to This Policy',
+          title: 'Changes to This Policy',
           paragraphs: [
             'We may update this Privacy Policy from time to time to reflect changes in the App or legal requirements. The latest version will always be available at this page, and the "Last updated" date at the top will indicate when the policy was revised. If changes are material, we will endeavour to notify you through the App Store release notes.',
           ],
         },
         {
+          number: 10,
           id: 'contact',
-          title: '10. Contact',
+          title: 'Contact',
           paragraphs: [
             'If you have any questions about this Privacy Policy or privacy practices, please contact the Developer at:',
           ],
@@ -131,8 +142,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
       ],
       sections: [
         {
+          number: 1,
           id: 'summary',
-          title: '1. Краткое резюме',
+          title: 'Краткое резюме',
           list: [
             '<strong>Мы не собираем создаваемый вами контент.</strong> У нас нет доступа к вашим цепочкам, заметкам и любым другим сведениям, которые вы вносите в Приложение.',
             '<strong>Мы используем ограниченный аналитический SDK (AppMetrica), чтобы понимать техническую статистику использования.</strong> AppMetrica обрабатывает обезличенные технические данные, которые не позволяют идентифицировать вас.',
@@ -141,8 +153,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 2,
           id: 'data-you-create',
-          title: '2. Какие данные вы создаёте и где они хранятся',
+          title: 'Какие данные вы создаёте и где они хранятся',
           paragraphs: ['Приложение работает с данными, которые вы создаёте добровольно:'],
           list: [
             'тексты цепочек и раскладки карт;',
@@ -151,8 +164,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 3,
           id: 'analytics',
-          title: '3. Аналитика (AppMetrica)',
+          title: 'Аналитика (AppMetrica)',
           paragraphs: [
             'Мы используем <strong>AppMetrica</strong> — сервис аналитики, предоставляемый компанией Яндекс, для сбора агрегированной обезличенной технической информации о том, как используется Приложение.',
             '<strong>Что AppMetrica может собирать (по умолчанию):</strong> информация об устройстве (версия ОС, модель, разрешение экрана), данные об использовании (запуски, нажатия, длительность сессий, события), идентификаторы (например, IDFA <strong>только если</strong> вы предоставили разрешение на отслеживание через App Tracking Transparency), диагностические данные (журналы сбоев, метрики).',
@@ -163,15 +177,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
             'Подробнее о том, как Яндекс обрабатывает данные, см. в <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политике конфиденциальности Яндекса</a> и <a href="https://yandex.ru/legal/metrica_agreement/" target="_blank" rel="noopener noreferrer">Условиях использования AppMetrica</a>.',
         },
         {
+          number: 4,
           id: 'permissions',
-          title: '4. Разрешения iOS',
+          title: 'Разрешения iOS',
           paragraphs: [
             'Приложение не запрашивает доступ к чувствительным разрешениям iOS, таким как уведомления, геолокация, контакты, фотографии или биометрическая аутентификация (Face ID / Touch ID). Если в будущих версиях потребуется какое-либо разрешение, оно будет запрошено только при необходимости для конкретной функции.',
           ],
         },
         {
+          number: 5,
           id: 'what-we-do-not-do',
-          title: '5. Чего мы не делаем',
+          title: 'Чего мы не делаем',
           list: [
             'Не собираем ваше имя, адрес электронной почты, номер телефона или информацию об учётной записи.',
             'Не получаем доступ к создаваемому вами контенту.',
@@ -181,15 +197,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 6,
           id: 'security',
-          title: '6. Безопасность',
+          title: 'Безопасность',
           paragraphs: [
             'Поскольку контент хранится локально, его защита обеспечивается механизмами безопасности iOS (изоляция приложений, шифрование файловой системы при включённом код-пароле). Рекомендуем использовать код-пароль и поддерживать актуальную версию iOS.',
           ],
         },
         {
+          number: 7,
           id: 'deletion',
-          title: '7. Удаление данных',
+          title: 'Удаление данных',
           paragraphs: ['Вы полностью контролируете свои данные:'],
           list: [
             'Чтобы удалить все данные и настройки, достаточно <strong>удалить Приложение</strong> с устройства.',
@@ -197,22 +215,25 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 8,
           id: 'children',
-          title: '8. Дети',
+          title: 'Дети',
           paragraphs: [
             'Приложение не предназначено для детей младше 13 лет (или иного возраста, установленного законодательством вашей юрисдикции). Поскольку Приложение не собирает персональные данные и не требует учётной записи, оно осознанно не собирает данные о детях.',
           ],
         },
         {
+          number: 9,
           id: 'changes',
-          title: '9. Изменения в настоящей Политике',
+          title: 'Изменения в настоящей Политике',
           paragraphs: [
             'Мы можем периодически обновлять настоящую Политику, чтобы отражать изменения в Приложении или в требованиях законодательства. Актуальная версия всегда доступна на этой странице, а дата «Последнее обновление» указывает, когда Политика была пересмотрена.',
           ],
         },
         {
+          number: 10,
           id: 'contact',
-          title: '10. Контакты',
+          title: 'Контакты',
           paragraphs: [
             'По любым вопросам, связанным с настоящей Политикой конфиденциальности, вы можете связаться с Разработчиком по адресу:',
           ],
@@ -234,8 +255,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
       ],
       sections: [
         {
+          number: 1,
           id: 'summary',
-          title: '1. Summary',
+          title: 'Summary',
           list: [
             '<strong>We do not collect the content you create.</strong> We have no access to your chains, notes, or any other information you enter into the App.',
             '<strong>We use a limited analytics SDK (AppMetrica) to understand technical usage.</strong> AppMetrica processes non-personalised technical data that cannot be used to identify you.',
@@ -244,8 +266,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 2,
           id: 'data-you-create',
-          title: '2. Data You Create and Where It Is Stored',
+          title: 'Data You Create and Where It Is Stored',
           paragraphs: ['The App processes data that you voluntarily create:'],
           list: [
             'Chain texts and card layouts;',
@@ -254,8 +277,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 3,
           id: 'analytics',
-          title: '3. Analytics (AppMetrica)',
+          title: 'Analytics (AppMetrica)',
           paragraphs: [
             'We use <strong>AppMetrica</strong>, an analytics service provided by Yandex, to collect aggregated, non-personalised technical information about how the App is used. AppMetrica helps us understand app performance and improve the user experience.',
             '<strong>What AppMetrica may collect (by default):</strong> device information (OS version, device model, screen resolution), app usage data (launches, taps, session duration, in-app events), identifiers (a device-level identifier such as IDFA <strong>only if</strong> you have granted tracking permission via App Tracking Transparency), and diagnostic data (crash logs, performance metrics).',
@@ -266,15 +290,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
             'For more information about how Yandex processes data, please refer to the <a href="https://yandex.ru/legal/confidential/en/" target="_blank" rel="noopener noreferrer">Yandex Privacy Policy</a> and the <a href="https://yandex.com/legal/metrica_agreement/" target="_blank" rel="noopener noreferrer">AppMetrica Data Processing Agreement</a>.',
         },
         {
+          number: 4,
           id: 'permissions',
-          title: '4. Permissions',
+          title: 'Permissions',
           paragraphs: [
             'The App does not request access to sensitive iOS permissions such as notifications, location, contacts, photos, or biometric authentication (Face ID / Touch ID). If future versions require any permission, it will be requested only when necessary for a specific feature, and you will be able to revoke it in iOS Settings.',
           ],
         },
         {
+          number: 5,
           id: 'what-we-do-not-do',
-          title: '5. What We Do Not Do',
+          title: 'What We Do Not Do',
           list: [
             'We do not collect your name, email address, phone number, or any account information.',
             'We do not access the content you create in the App.',
@@ -284,15 +310,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 6,
           id: 'security',
-          title: '6. Security',
+          title: 'Security',
           paragraphs: [
             'Because your content is stored locally, its protection relies on iOS security mechanisms (app sandboxing, file-system encryption when a passcode is enabled). We recommend using a device passcode and keeping iOS up to date.',
           ],
         },
         {
+          number: 7,
           id: 'deletion',
-          title: '7. Data Deletion',
+          title: 'Data Deletion',
           paragraphs: ['You have full control over your data:'],
           list: [
             'To delete all data and settings, simply <strong>delete the App</strong> from your device. This removes the App\'s local data.',
@@ -300,22 +328,25 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 8,
           id: 'children',
-          title: '8. Children',
+          title: 'Children',
           paragraphs: [
             'The App is not directed to children under 9 (or the minimum age required by your jurisdiction). Because the App does not collect personal information and does not require an account, it does not knowingly collect data from children. If you believe a child has used the App, you can delete the App from the device.',
           ],
         },
         {
+          number: 9,
           id: 'changes',
-          title: '9. Changes to This Policy',
+          title: 'Changes to This Policy',
           paragraphs: [
             'We may update this Privacy Policy from time to time to reflect changes in the App or legal requirements. The latest version will always be available at this page, and the "Last updated" date at the top will indicate when the policy was revised. If changes are material, we will endeavour to notify you through the App Store release notes.',
           ],
         },
         {
+          number: 10,
           id: 'contact',
-          title: '10. Contact',
+          title: 'Contact',
           paragraphs: [
             'If you have any questions about this Privacy Policy or privacy practices, please contact the Developer at:',
           ],
@@ -334,8 +365,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
       ],
       sections: [
         {
+          number: 1,
           id: 'summary',
-          title: '1. Краткое резюме',
+          title: 'Краткое резюме',
           list: [
             '<strong>Мы не собираем создаваемый вами контент.</strong> У нас нет доступа к вашим цепочкам, заметкам и любым другим сведениям, которые вы вносите в Приложение.',
             '<strong>Мы используем ограниченный аналитический SDK (AppMetrica), чтобы понимать техническую статистику использования.</strong> AppMetrica обрабатывает обезличенные технические данные, которые не позволяют идентифицировать вас.',
@@ -344,8 +376,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 2,
           id: 'data-you-create',
-          title: '2. Какие данные вы создаёте и где они хранятся',
+          title: 'Какие данные вы создаёте и где они хранятся',
           paragraphs: ['Приложение работает с данными, которые вы создаёте добровольно:'],
           list: [
             'тексты цепочек и раскладки карт;',
@@ -354,8 +387,9 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 3,
           id: 'analytics',
-          title: '3. Аналитика (AppMetrica)',
+          title: 'Аналитика (AppMetrica)',
           paragraphs: [
             'Мы используем <strong>AppMetrica</strong> — сервис аналитики, предоставляемый компанией Яндекс, для сбора агрегированной обезличенной технической информации о том, как используется Приложение.',
             '<strong>Что AppMetrica может собирать (по умолчанию):</strong> информация об устройстве (версия ОС, модель, разрешение экрана), данные об использовании (запуски, нажатия, длительность сессий, события), идентификаторы (например, IDFA <strong>только если</strong> вы предоставили разрешение на отслеживание через App Tracking Transparency), диагностические данные (журналы сбоев, метрики).',
@@ -366,15 +400,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
             'Подробнее о том, как Яндекс обрабатывает данные, см. в <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener noreferrer">Политике конфиденциальности Яндекса</a> и <a href="https://yandex.ru/legal/metrica_agreement/" target="_blank" rel="noopener noreferrer">Условиях использования AppMetrica</a>.',
         },
         {
+          number: 4,
           id: 'permissions',
-          title: '4. Разрешения iOS',
+          title: 'Разрешения iOS',
           paragraphs: [
             'Приложение не запрашивает доступ к чувствительным разрешениям iOS, таким как уведомления, геолокация, контакты, фотографии или биометрическая аутентификация (Face ID / Touch ID). Если в будущих версиях потребуется какое-либо разрешение, оно будет запрошено только при необходимости для конкретной функции.',
           ],
         },
         {
+          number: 5,
           id: 'what-we-do-not-do',
-          title: '5. Чего мы не делаем',
+          title: 'Чего мы не делаем',
           list: [
             'Не собираем ваше имя, адрес электронной почты, номер телефона или информацию об учётной записи.',
             'Не получаем доступ к создаваемому вами контенту.',
@@ -384,15 +420,17 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 6,
           id: 'security',
-          title: '6. Безопасность',
+          title: 'Безопасность',
           paragraphs: [
             'Поскольку контент хранится локально, его защита обеспечивается механизмами безопасности iOS (изоляция приложений, шифрование файловой системы при включённом код-пароле). Рекомендуем использовать код-пароль и поддерживать актуальную версию iOS.',
           ],
         },
         {
+          number: 7,
           id: 'deletion',
-          title: '7. Удаление данных',
+          title: 'Удаление данных',
           paragraphs: ['Вы полностью контролируете свои данные:'],
           list: [
             'Чтобы удалить все данные и настройки, достаточно <strong>удалить Приложение</strong> с устройства.',
@@ -400,22 +438,25 @@ export const privacyDocs: Record<string, Record<Lang, PrivacyDoc>> = {
           ],
         },
         {
+          number: 8,
           id: 'children',
-          title: '8. Дети',
+          title: 'Дети',
           paragraphs: [
             'Приложение не предназначено для детей младше 9 лет (или иного возраста, установленного законодательством вашей юрисдикции). Поскольку Приложение не собирает персональные данные и не требует учётной записи, оно осознанно не собирает данные о детях.',
           ],
         },
         {
+          number: 9,
           id: 'changes',
-          title: '9. Изменения в настоящей Политике',
+          title: 'Изменения в настоящей Политике',
           paragraphs: [
             'Мы можем периодически обновлять настоящую Политику, чтобы отражать изменения в Приложении или в требованиях законодательства. Актуальная версия всегда доступна на этой странице, а дата «Последнее обновление» указывает, когда Политика была пересмотрена.',
           ],
         },
         {
+          number: 10,
           id: 'contact',
-          title: '10. Контакты',
+          title: 'Контакты',
           paragraphs: [
             'По любым вопросам, связанным с настоящей Политикой конфиденциальности, вы можете связаться с Разработчиком по адресу:',
           ],
