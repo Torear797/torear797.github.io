@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout your repository using git
-        uses: actions/checkout@v4 # Можно использовать v5, если хотите, но v4 стабильна
+        uses: actions/checkout@v4
       
       - name: Install, build, and upload your site
-        uses: withastro/action@v3 # Используйте актуальную версию, v3 или v4
-        # with:
-          # package-manager: npm@latest # Если нужно, но npm определится автоматически
+        uses: withastro/action@v3
+        with:
+          node-version: 22  # ← Явно указываем Node 22 для Astro 7.4+
 
   deploy:
     needs: build
