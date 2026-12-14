@@ -30,7 +30,27 @@ const donateUrl = 'https://pay.cloudtips.ru/p/5ece94d8';
 
 <style>
   /* ... существующие стили ... */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;           /* ← добавить: разрешаем перенос */
+  gap: var(--space-4) var(--space-5);  /* ← добавить: вертикальный и горизонтальный gap */
+  list-style: none;
+  justify-content: flex-end; /* на десктопе — по правому краю */
+}
 
+/* Мобильная версия */
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .footer-links {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--space-3);
+  }
   .footer-donate {
     color: var(--color-accent);
     font-weight: 500;
