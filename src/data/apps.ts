@@ -85,7 +85,7 @@ const rawApps: Omit<App, 'icon'>[] = [
         'Dark theme',
       ],
       ru: [
-        'Калькулятор цепочек — стройте эффективные цепочки из имеющихся карт',
+        'Калькулятор цепочек — стройте эффективные цепочки на основе заданных карт',
         'Прохождение цепочек — проходите события шаг за шагом прямо в приложении',
         'Дневник событий — записывайте то, что происходит с вами в течение дня',
         'Импорт и обмен цепочками',
@@ -101,24 +101,25 @@ const rawApps: Omit<App, 'icon'>[] = [
     slug: 'transit',
     name: { en: 'Transit: Lucid Dreams', ru: 'Транзит: Осознанные сновидения' },
     tagline: {
-      en: 'Open the door to dreams',
-      ru: 'Открой дверь в мир сновидений',
+      en: 'Dreams: Diary, Map, Analytics',
+      ru: 'Сны: Дневник, Карта, Аналитика',
     },
     description: {
       en: [
-        'Transit is a dream journal with analytics. Record your dreams, find recurring themes, and improve your dream recall. The app works offline.',
-        'A lucid dream is a state in which a person realizes they are dreaming and can influence their actions and surroundings in the dream. Many people think they don’t dream, but more often we simply don’t remember our dreams well. A dream journal helps preserve details and improve dream recall.',
-        'You can use Transit as your main journal or as a supplement to a paper one: entries are saved in the app, and analytics help you notice patterns.'
+        'Transit is a dream journal with analytics and dream cartography. Record your dreams, spot recurring themes, map your dream world, and remember your dreams better. The app works offline.',
+        'A lucid dream is a state in which you realize you are dreaming and can influence your actions and surroundings in the dream. Many people think they dont dream, but more often we simply dont remember our dreams well. A dream journal helps you capture details and develop dream memory. And dream cartography lets you map the places where dream events unfold and notice how they connect to each other.',
+        'Transit can be used as your main journal or as a complement to a paper one: entries are stored in the app, analytics helps you spot patterns, and the map helps you see the structure of your dream world.'
       ],
       ru: [
-        '«Транзит» — дневник сновидений с аналитикой. Записывайте сны, находите повторяющиеся темы и лучше запоминайте сновидения. Приложение работает офлайн.',
-        'Осознанный сон — это состояние, в котором человек понимает, что спит, и может влиять на свои действия и окружение во сне. Многие считают, что не видят снов, но чаще мы просто плохо их помним. Дневник сновидений помогает сохранять детали и развивать память сновидений.',
-        '«Транзит» можно использовать как основной дневник или как дополнение к бумажному: записи сохраняются в приложении, а аналитика помогает замечать закономерности.'
+        '«Транзит» — дневник сновидений с аналитикой и картографией. Записывайте сны, находите повторяющиеся темы, стройте карту сновиденного мира и лучше запоминайте сновидения. Приложение работает офлайн.',
+        'Осознанный сон — это состояние, в котором человек понимает, что спит, и может влиять на свои действия и окружение во сне. Многие считают, что не видят снов, но чаще мы просто плохо их помним. Дневник сновидений помогает сохранять детали и развивать память сновидений. А картография сновидений — наносить на карту места, где разворачиваются события снов, и замечать, как они связаны между собой.',
+        '«Транзит» можно использовать как основной дневник или как дополнение к бумажному: записи сохраняются в приложении, аналитика помогает замечать закономерности, а карта — видеть структуру сновиденного мира.'
       ],
     },
     features: {
       en: [
         'Dream journal — capture dreams before they fade',
+        'Cartography – draw maps of dreams',
         'Analytics — find recurring themes and patterns',
         'Improve dream recall through consistent practice',
         'Works fully offline',
@@ -127,6 +128,7 @@ const rawApps: Omit<App, 'icon'>[] = [
       ],
       ru: [
         'Дневник сновидений — записывайте сны, пока они не забылись',
+        'Картография – рисуйте карты сновидений',
         'Аналитика — находите повторяющиеся темы и паттерны',
         'Улучшайте запоминание снов с регулярной практикой',
         'Полностью работает офлайн',
